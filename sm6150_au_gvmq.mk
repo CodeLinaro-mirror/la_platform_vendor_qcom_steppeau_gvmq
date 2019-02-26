@@ -25,6 +25,7 @@ PRODUCT_MODEL := $(MSMSTEPPE)_au_gvmq for arm64
 
 # Default A/B configuration.
 ENABLE_AB ?= true
+ENABLE_HYP := true
 
 # RRO configuration
 TARGET_USES_RRO := true
@@ -36,7 +37,7 @@ PRODUCT_CHARACTERISTICS := nosdcard
 BOARD_FRP_PARTITION_NAME := frp
 
 # WLAN chipset
-WLAN_CHIPSET := qca_cld3
+#WLAN_CHIPSET := qca_cld3
 
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
@@ -191,9 +192,9 @@ PRODUCT_COPY_FILES += device/qcom/$(MSMSTEPPE)/powerhint.xml:$(TARGET_COPY_OUT_V
 
 
 # WLAN host driver
-ifneq ($(WLAN_CHIPSET),)
-PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
-endif
+#ifneq ($(WLAN_CHIPSET),)
+#PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
+#endif
 
 # WLAN driver configuration file
 PRODUCT_COPY_FILES += \
@@ -208,9 +209,9 @@ PRODUCT_PACKAGES += \
     p2p_supplicant_overlay.conf
 
 #for wlan
-PRODUCT_PACKAGES += \
-    wificond \
-    wifilogd
+#PRODUCT_PACKAGES += \
+#    wificond \
+#    wifilogd
 
 PRODUCT_PACKAGES += candump \
                     cansend \
@@ -255,9 +256,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
+ifneq ($(ENABLE_HYP),true)
 #Enable QTI KEYMASTER and GATEKEEPER HIDLs
 KMGK_USE_QTI_SERVICE := true
-
+endif
 #Enable KEYMASTER 4.0
 ENABLE_KM_4_0 := true
 

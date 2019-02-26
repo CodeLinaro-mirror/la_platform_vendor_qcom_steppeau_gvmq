@@ -20,9 +20,9 @@ endif
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
-        KERNEL_DEFCONFIG := vendor/sdmsteppe-auto-perf_defconfig
+        KERNEL_DEFCONFIG := vendor/qti-quin-gvm_perf_defconfig
     else
-        KERNEL_DEFCONFIG := vendor/sdmsteppe-auto_defconfig
+        KERNEL_DEFCONFIG := vendor/qti-quin-gvm_defconfig
     endif
 endif
 
@@ -146,6 +146,9 @@ ln -sf /vendor/etc/wifi/WCNSS_qcom_cfg.ini \
 $(TARGET_OUT_VENDOR)/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini)
 
 # BOARD_HAS_QCOM_WLAN
+else
+# Create firmware folder for graphics
+$(shell mkdir -p $(TARGET_OUT_VENDOR)/firmware/)
 endif
 
 #----------------------------------------------------------------------
